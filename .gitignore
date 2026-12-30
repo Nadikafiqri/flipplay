@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+
+# Environment (jangan commit rahasia)
+.env
+.env.*
+!.env.example
+
+# Backend punya repo GitHub sendiri (Nadikafiqri/flipplay-api)
+/flipplay-api/
+
+# Tooling, log & cache
+.playwright-mcp/
+*.log
+.DS_Store
+Thumbs.db

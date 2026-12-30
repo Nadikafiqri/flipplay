@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palet pastel (dikembalikan dari versi sebelum referensi.design.md) */
+  --color-canvas: #f6e8d8;
+  --color-surface: #e9e4f5;
+  --color-hairline: #e2d4c8;
+  --color-ink: #241e2e;
+  --color-ink-soft: #2b2438;
+  --color-ink-muted: #665c70;
+  --color-ink-faint: #6b6273;
+
+  /* Aksen utama memakai plum tua + coral, bukan biru referensi */
+  --color-primary: #3a2e4f;
+  --color-primary-soft: #e9e4f5;
+  --color-primary-deep: #55406f;
+  --color-salmon: #d97b66;
+  --color-highlight: #f6e8d8;
+
+  /* Empat warna pastel pilihanmu */
+  --color-mint: #dcebdd;
+  --color-lilac: #e9e4f5;
+  --color-cream: #f6e8d8;
+  --color-sky: #ddebf3;
+
+  /* Turunan untuk teks gradien */
+  --color-plum: #6a578f;
+  --color-ocean: #4f7a8a;
+  --color-moss: #6c7f56;
+
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+}
+
+@source "./index.html";
+@source "./vibe.html";
+@source "./app.js";

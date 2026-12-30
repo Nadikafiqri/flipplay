@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FlipPlay menyatukan anime, drama, manga, dan light novel dalam satu rak cerita. Temukan judul favoritmu, dikurasi langsung oleh para creator FlipPlay.">
+  <meta name="theme-color" content="#F6E8D8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>FlipPlay — Cerita favoritmu, semua dalam satu tempat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="/src/pages/home.js"></script>
+</head>
+<body class="min-h-screen bg-canvas font-sans text-ink antialiased">
+  <a href="#rak-cerita" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-cream">Lewati ke Rak Cerita</a>
+
+  <header id="site-header"></header>
+
+  <main>
+    <!-- ============================== HERO ============================== -->
+    <section class="relative overflow-hidden" aria-labelledby="hero-title">
+      <div class="pointer-events-none absolute -left-28 top-10 size-80 rounded-full bg-lilac/70 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-24 top-32 size-96 rounded-full bg-sky/60 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute bottom-0 left-1/3 size-64 rounded-full bg-mint/50 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pb-24 lg:pt-20">
+        <div class="max-w-2xl animate-fade-up">
+          <p class="eyebrow">
+            <span class="size-1.5 rounded-full bg-plum" aria-hidden="true"></span>
+            Satu platform, banyak dunia
+          </p>
+          <h1 id="hero-title" class="mt-6 text-balance font-display text-[2.65rem] font-semibold leading-[1.04] tracking-[-0.025em] text-ink sm:text-6xl lg:text-[4.15rem]">
+            Cerita favoritmu,<br>
+            <span class="italic text-plum">semua dalam</span> satu tempat.
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-ink-muted">
+            Dari anime yang bikin terpukau sampai manga yang sulit ditutup — rak cerita FlipPlay diisi langsung oleh para creator. Pilih suasana, temukan cerita berikutnya.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#rak-cerita" class="btn btn-primary btn-lg">
+              Jelajahi rak cerita
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M4 10h12M11.6 5.6 16 10l-4.4 4.4"/></svg>
+            </a>
+            <div id="hero-cta" class="contents"></div>
+          </div>
+
+          <dl class="mt-10 flex flex-wrap items-end gap-x-8 gap-y-4">
+            <div>
+              <dt class="text-xs font-medium text-ink-muted">Judul di rak</dt>
+              <dd id="hero-count" class="mt-0.5 font-display text-3xl font-semibold leading-none text-ink">–</dd>
+            </div>
+            <div class="h-9 w-px bg-ink/10" aria-hidden="true"></div>
+            <div>
+              <dt class="text-xs font-medium text-ink-muted">Jenis hiburan</dt>
+              <dd class="mt-0.5 font-display text-3xl font-semibold leading-none text-ink">4</dd>
+            </div>
+            <div class="h-9 w-px bg-ink/10" aria-hidden="true"></div>
+            <div>
+              <dt class="text-xs font-medium text-ink-muted">Diperbarui oleh</dt>
+              <dd class="mt-0.5 font-display text-3xl font-semibold leading-none text-ink">Creator</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Dekorasi tumpukan sampul (murni visual) -->
+        <div class="relative mx-auto hidden h-[450px] w-full max-w-[430px] sm:block" aria-hidden="true">
+          <div class="absolute inset-x-6 bottom-2 top-8 rounded-[40px] border border-ink/10 bg-white/35"></div>
+
+          <div class="absolute left-0 top-20 w-44 -rotate-6 rounded-2xl border border-ink/10 bg-gradient-to-br from-lilac via-[#ded5f2] to-canvas p-4 shadow-card">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/50">FlipPlay · Manga</p>
+            <span class="mt-10 block h-1 w-6 rounded-full bg-ink/40"></span>
+            <p class="mt-2.5 font-display text-xl font-semibold leading-[1.1] text-ink">Baca tanpa batas</p>
+            <p class="mt-1.5 text-[11px] text-ink/55">Manga &amp; light novel</p>
+          </div>
+
+          <div class="absolute bottom-3 left-9 w-48 -rotate-2 animate-float-slow rounded-2xl border border-ink/10 bg-gradient-to-br from-[#f7d9cc] via-cream to-[#dbe7f1] p-4 shadow-card">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/50">FlipPlay · Drama</p>
+            <span class="mt-8 block h-1 w-6 rounded-full bg-ink/40"></span>
+            <p class="mt-2.5 font-display text-xl font-semibold leading-[1.1] text-ink">Satu episode lagi.</p>
+            <p class="mt-1.5 text-[11px] text-ink/55">Kisah yang bikin kangen</p>
+          </div>
+
+          <div class="absolute right-0 top-6 w-56 rotate-3 animate-float rounded-2xl border border-ink/10 bg-gradient-to-br from-sky via-[#c9ddeb] to-lilac p-5 shadow-lift">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/50">FlipPlay · Anime</p>
+              <span class="chip bg-white/70 text-ink">★ 9.2</span>
+            </div>
+            <div class="mt-20">
+              <span class="block h-1 w-8 rounded-full bg-ink/40"></span>
+              <p class="mt-3 font-display text-[26px] font-semibold leading-[1.05] text-ink">Dunia baru menanti</p>
+              <p class="mt-2 text-xs text-ink/60">Streaming pilihan creator</p>
+            </div>
+          </div>
+
+          <div class="absolute right-2 top-0 flex items-center gap-2 rounded-full border border-ink/10 bg-white/85 px-3 py-1.5 text-xs font-medium text-ink shadow-card">
+            <span class="size-1.5 rounded-full bg-moss" aria-hidden="true"></span>
+            Tayang langsung dari API
+          </div>
+          <div class="absolute bottom-24 right-0 flex rotate-[-2deg] items-center gap-2 rounded-full border border-ink/10 bg-white/85 px-3 py-1.5 text-xs font-medium text-ink shadow-card">
+            <span class="size-1.5 rounded-full bg-salmon" aria-hidden="true"></span>
+            4 jenis hiburan
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ RAK CERITA ============================ -->
+    <section id="rak-cerita" class="scroll-mt-20 border-t border-ink/10 bg-gradient-to-b from-lilac/45 via-canvas to-canvas" aria-labelledby="rak-title">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-plum">Rak Cerita FlipPlay</p>
+            <h2 id="rak-title" class="mt-3 text-balance font-display text-3xl font-semibold tracking-[-0.02em] sm:text-[2.7rem] sm:leading-[1.08]">
+              Pilih cerita untuk <span class="italic text-plum">malam ini.</span>
+            </h2>
+            <p class="mt-3 text-sm leading-6 text-ink-muted sm:text-base">
+              Konten di bawah ini diambil langsung dari FlipPlay API. Cari judul atau genre, saring jenisnya, lalu klik kartu untuk melihat detail.
+            </p>
+          </div>
+          <p id="result-count" class="text-sm font-medium text-ink-muted lg:pb-1 lg:text-right" role="status" aria-live="polite">Memuat rak cerita…</p>
+        </div>
+
+        <!-- Kontrol pencarian & filter -->
+        <div class="mt-8 flex flex-col gap-3 rounded-3xl border border-ink/10 bg-white/55 p-3 backdrop-blur sm:p-4 lg:flex-row lg:items-center lg:justify-between">
+          <div class="relative w-full lg:max-w-xs">
+            <label for="search" class="sr-only">Cari judul konten</label>
+            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" class="size-4"><circle cx="9" cy="9" r="6.2"/><path d="m17.5 17.5-3.8-3.8"/></svg>
+            </span>
+            <input id="search" type="search" placeholder="Cari judul atau genre..." autocomplete="off" class="h-11 w-full rounded-2xl border border-ink/15 bg-white/80 pl-10 pr-10 text-sm text-ink outline-none transition placeholder:text-ink-muted/55 focus:border-plum focus:bg-white focus:ring-2 focus:ring-plum/20">
+            <button id="search-clear" type="button" hidden class="absolute right-2.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-ink-muted transition hover:bg-ink/10 hover:text-ink" aria-label="Hapus pencarian">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="size-3.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 lg:justify-end">
+            <div id="type-filters" class="no-scrollbar flex flex-1 items-center gap-2 overflow-x-auto" role="group" aria-label="Saring berdasarkan jenis konten"></div>
+            <button id="refresh-btn" type="button" class="btn btn-outline btn-sm shrink-0" aria-label="Muat ulang daftar konten">
+              <span data-refresh-icon class="inline-flex">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true"><path d="M16.2 8.2A6.5 6.5 0 0 0 4.4 8.6M3.8 11.8a6.5 6.5 0 0 0 11.8-.4"/><path d="M16.6 4.6v3.8h-3.8M3.4 15.4v-3.8h3.8"/></svg>
+              </span>
+              <span class="hidden sm:inline">Muat ulang</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Status: loading / error / kosong / grid -->
+        <div id="catalog-loading" class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4" aria-hidden="true"></div>
+        <div id="catalog-error" class="mt-8" hidden></div>
+        <div id="catalog-empty" class="mt-8" hidden></div>
+        <div id="catalog-grid" class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================== BAND DINAMIS SESUAI ROLE ====================== -->
+    <section id="creator" class="scroll-mt-20 border-t border-ink/10 bg-lilac/60" aria-label="Informasi FlipPlay">
+      <div id="creator-band" class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-ink/10 bg-lilac/40">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-7 text-center sm:flex-row sm:px-8 sm:text-left">
+      <a href="/index.html" class="relative flex items-center text-lg font-bold tracking-[-0.5px] text-ink" aria-label="FlipPlay — kembali ke atas">
+        flip<span class="text-plum">play</span>
+        <span class="absolute -bottom-0.5 left-0 size-1 rounded-full bg-salmon" aria-hidden="true"></span>
+      </a>
+      <p class="text-xs leading-5 text-ink-muted">&copy; 2026 FlipPlay. Dibuat untuk semua pencinta cerita — data dari FlipPlay REST API.</p>
+      <a href="#rak-cerita" class="text-xs font-medium text-ink-muted transition hover:text-ink">Kembali ke Rak Cerita ↑</a>
+    </div>
+  </footer>
+
+  <!-- Dialog detail konten -->
+  <dialog id="media-dialog" class="m-auto w-[min(94vw,880px)] overflow-hidden rounded-[28px] border border-ink/10 bg-[#fffaf4] p-0 text-ink shadow-lift"></dialog>
+</body>
+</html>

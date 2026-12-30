@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Creator Studio FlipPlay — tambah, ubah, dan hapus konten yang tampil di rak cerita FlipPlay.">
+  <meta name="theme-color" content="#F6E8D8">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Creator Studio — FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    /*
+     * Route guard awal (berjalan sebelum halaman dirender agar konten studio
+     * tidak berkedip). Hanya UX — backend tetap memeriksa token & role di
+     * setiap request protected (401 / 403).
+     */
+    (function () {
+      try {
+        var token = localStorage.getItem('flipplay.token');
+        var user = null;
+        try {
+          var raw = localStorage.getItem('flipplay.user');
+          user = raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          user = null;
+        }
+
+        if (!token) {
+          sessionStorage.setItem('flipplay.flash', JSON.stringify({
+            message: user
+              ? 'Sesi Anda telah berakhir. Silakan login kembali.'
+              : 'Silakan masuk terlebih dahulu untuk mengakses Creator Studio.',
+            type: 'warning'
+          }));
+          location.replace('/login.html?next=studio.html');
+        } else if (!user || user.role !== 'creator') {
+          sessionStorage.setItem('flipplay.flash', JSON.stringify({
+            message: 'Creator Studio hanya dapat diakses oleh akun dengan role creator.',
+            type: 'error'
+          }));
+          location.replace('/index.html');
+        }
+      } catch (e) {
+        location.replace('/login.html');
+      }
+    })();
+  </script>
+  <script type="module" src="/src/pages/studio.js"></script>
+</head>
+<body class="min-h-screen bg-canvas font-sans text-ink antialiased">
+  <header id="site-header"></header>
+
+  <main class="pb-20">
+    <!-- ============================ HEADER STUDIO ============================ -->
+    <section class="relative overflow-hidden border-b border-ink/10 bg-gradient-to-b from-lilac/70 via-canvas to-canvas">
+      <div class="pointer-events-none absolute -right-20 top-0 size-72 rounded-full bg-sky/60 blur-3xl" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-5 pb-10 pt-9 sm:px-8 sm:pb-12 sm:pt-11">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-ink-muted">
+          <a href="/index.html" class="transition hover:text-ink">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-ink" aria-current="page">Creator Studio</span>
+        </nav>
+
+        <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="eyebrow">
+              <span class="size-1.5 rounded-full bg-plum" aria-hidden="true"></span>
+              Ruang kerja creator
+            </p>
+            <h1 class="mt-4 text-balance font-display text-4xl font-semibold leading-[1.06] tracking-[-0.025em] sm:text-5xl">
+              Meja kerja <span class="italic text-plum">Creator.</span>
+            </h1>
+            <p class="mt-3 text-sm leading-7 text-ink-muted sm:text-base">
+              Halo, <span id="studio-user-name" class="font-semibold text-ink">Creator</span>! Tambah, ubah, atau hapus cerita yang tampil di rak FlipPlay. Semua perubahan langsung tayang di beranda.
+            </p>
+          </div>
+
+          <dl class="grid grid-cols-3 gap-2 sm:gap-3">
+            <div class="rounded-2xl border border-ink/10 bg-white/65 px-4 py-3">
+              <dt class="text-[11px] font-medium text-ink-muted">Total konten</dt>
+              <dd id="stat-total" class="mt-1 font-display text-2xl font-semibold leading-none text-ink">–</dd>
+            </div>
+            <div class="rounded-2xl border border-ink/10 bg-white/65 px-4 py-3">
+              <dt class="text-[11px] font-medium text-ink-muted">Dengan sampul</dt>
+              <dd id="stat-cover" class="mt-1 font-display text-2xl font-semibold leading-none text-ink">–</dd>
+            </div>
+            <div class="rounded-2xl border border-ink/10 bg-white/65 px-4 py-3">
+              <dt class="text-[11px] font-medium text-ink-muted">Jenis konten</dt>
+              <dd id="stat-types" class="mt-1 font-display text-2xl font-semibold leading-none text-ink">–</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto grid max-w-6xl gap-8 px-5 pt-10 sm:px-8 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:items-start xl:gap-10">
+      <!-- ================================ FORM ================================ -->
+      <section id="form-panel" class="scroll-mt-24 lg:sticky lg:top-24" aria-labelledby="form-title">
+        <div class="card overflow-hidden">
+          <div class="border-b border-ink/10 bg-white/45 px-6 py-5 sm:px-7">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p id="form-eyebrow" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-plum">Konten baru</p>
+                <h2 id="form-title" class="mt-1.5 font-display text-2xl font-semibold tracking-[-0.015em]">Tambah Konten Baru</h2>
+              </div>
+              <span id="edit-badge" hidden class="chip shrink-0 bg-[#fff1d6] text-[#7a5314]">Mode ubah</span>
+            </div>
+            <p id="form-subtitle" class="mt-2 text-sm leading-6 text-ink-muted">Isi data wajib, pilih jenis konten, lalu unggah sampul bila ada.</p>
+          </div>
+
+          <div class="px-6 py-6 sm:px-7">
+            <!-- Panel hasil penyimpanan / file terunggah -->
+            <div id="upload-result" class="mb-6" hidden></div>
+
+            <!-- Ringkasan error form -->
+            <div id="form-error" class="mb-5" hidden></div>
+
+            <form id="media-form" class="space-y-6" novalidate>
+              <!-- ===== Informasi utama ===== -->
+              <div class="space-y-4">
+                <div data-field="title">
+                  <div class="flex items-center justify-between gap-3">
+                    <label for="field-title" class="field-label">Judul <span class="text-salmon" aria-hidden="true">*</span></label>
+                    <span id="title-counter" class="text-[11px] font-medium text-ink-muted" aria-hidden="true">0/255</span>
+                  </div>
+                  <input id="field-title" name="title" type="text" maxlength="255" autocomplete="off" placeholder="Contoh: Frieren: Beyond Journey's End" class="field-input" aria-describedby="error-title">
+                  <p id="error-title" class="field-error" data-error-for="title" hidden></p>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div data-field="type">
+                    <label for="field-type" class="field-label">Jenis konten <span class="text-salmon" aria-hidden="true">*</span></label>
+                    <select id="field-type" name="type" class="field-input">
+                      <option value="anime">Anime</option>
+                      <option value="drama">Drama</option>
+                      <option value="manga">Manga</option>
+                      <option value="light_novel">Light Novel</option>
+                    </select>
+                    <p class="field-error" data-error-for="type" hidden></p>
+                  </div>
+
+                  <div data-field="genre">
+                    <label for="field-genre" class="field-label">Genre <span class="text-salmon" aria-hidden="true">*</span></label>
+                    <input id="field-genre" name="genre" type="text" maxlength="100" autocomplete="off" placeholder="Action, Fantasy" class="field-input" aria-describedby="error-genre">
+                    <p id="error-genre" class="field-error" data-error-for="genre" hidden></p>
+                  </div>
+
+                  <div data-field="year">
+                    <label for="field-year" class="field-label">Tahun rilis <span class="text-salmon" aria-hidden="true">*</span></label>
+                    <input id="field-year" name="year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="2024" class="field-input" aria-describedby="error-year">
+                    <p id="error-year" class="field-error" data-error-for="year" hidden></p>
+                  </div>
+
+                  <div data-field="rating">
+                    <label for="field-rating" class="field-label">Rating (0–10) <span class="text-salmon" aria-hidden="true">*</span></label>
+                    <input id="field-rating" name="rating" type="number" inputmode="decimal" step="0.1" min="0" max="10" placeholder="8.7" class="field-input" aria-describedby="error-rating">
+                    <p id="error-rating" class="field-error" data-error-for="rating" hidden></p>
+                  </div>
+                </div>
+
+                <div data-field="status">
+                  <label for="field-status" class="field-label">Status <span class="text-xs font-normal text-ink-muted">(opsional)</span></label>
+                  <select id="field-status" name="status" class="field-input">
+                    <option value="">— Pilih status —</option>
+                    <option value="ongoing">Sedang berjalan</option>
+                    <option value="completed">Tamat</option>
+                    <option value="hiatus">Hiatus</option>
+                  </select>
+                  <p class="field-error" data-error-for="status" hidden></p>
+                </div>
+              </div>
+
+              <!-- ===== Detail sesuai jenis ===== -->
+              <fieldset class="rounded-2xl border border-ink/10 bg-canvas/45 p-4 sm:p-5">
+                <legend class="px-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                  Detail sesuai jenis <span class="font-normal normal-case tracking-normal">(opsional)</span>
+                </legend>
+
+                <div class="mt-1 grid gap-4 sm:grid-cols-2">
+                  <div data-field="episodes" data-show-for="anime drama">
+                    <label for="field-episodes" class="field-label">Jumlah episode</label>
+                    <input id="field-episodes" name="episodes" type="number" min="1" inputmode="numeric" placeholder="12" class="field-input">
+                    <p class="field-error" data-error-for="episodes" hidden></p>
+                  </div>
+
+                  <div data-field="studio" data-show-for="anime">
+                    <label for="field-studio" class="field-label">Studio</label>
+                    <input id="field-studio" name="studio" type="text" maxlength="100" placeholder="MAPPA" class="field-input">
+                    <p class="field-error" data-error-for="studio" hidden></p>
+                  </div>
+
+                  <div data-field="chapters" data-show-for="manga light_novel">
+                    <label for="field-chapters" class="field-label">Jumlah chapter</label>
+                    <input id="field-chapters" name="chapters" type="number" min="1" inputmode="numeric" placeholder="120" class="field-input">
+                    <p class="field-error" data-error-for="chapters" hidden></p>
+                  </div>
+
+                  <div data-field="volumes" data-show-for="manga light_novel">
+                    <label for="field-volumes" class="field-label">Jumlah volume</label>
+                    <input id="field-volumes" name="volumes" type="number" min="1" inputmode="numeric" placeholder="14" class="field-input">
+                    <p class="field-error" data-error-for="volumes" hidden></p>
+                  </div>
+
+                  <div data-field="author" data-show-for="manga light_novel">
+                    <label for="field-author" class="field-label">Author</label>
+                    <input id="field-author" name="author" type="text" maxlength="100" placeholder="Nama penulis" class="field-input">
+                    <p class="field-error" data-error-for="author" hidden></p>
+                  </div>
+
+                  <div data-field="network" data-show-for="drama">
+                    <label for="field-network" class="field-label">Network</label>
+                    <input id="field-network" name="network" type="text" maxlength="100" placeholder="tvN" class="field-input">
+                    <p class="field-error" data-error-for="network" hidden></p>
+                  </div>
+
+                  <div data-field="country" data-show-for="drama">
+                    <label for="field-country" class="field-label">Negara</label>
+                    <input id="field-country" name="country" type="text" maxlength="100" placeholder="South Korea" class="field-input">
+                    <p class="field-error" data-error-for="country" hidden></p>
+                  </div>
+                </div>
+
+                <p class="mt-3 text-xs leading-5 text-ink-muted">Field yang tampil menyesuaikan jenis konten yang dipilih.</p>
+              </fieldset>
+
+              <!-- ===== Upload sampul ===== -->
+              <div data-field="thumbnail">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="field-label mb-0">Sampul / Thumbnail <span class="text-xs font-normal text-ink-muted">(opsional)</span></span>
+                  <span class="text-[11px] font-medium text-ink-muted">JPG, PNG, WEBP · maks. 2 MB</span>
+                </div>
+
+                <label for="field-thumbnail" id="dropzone" class="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink/15 bg-canvas/40 px-4 py-6 text-center transition hover:border-plum/50 hover:bg-lilac/30 focus-within:ring-2 focus-within:ring-plum/30">
+                  <input id="field-thumbnail" name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+                  <span class="grid size-11 place-items-center rounded-2xl bg-white/85 text-plum shadow-sm" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M10 13V3.8M6.4 7.2 10 3.6l3.6 3.6"/><path d="M3.6 12.6v2.2c0 .9.7 1.6 1.6 1.6h9.6c.9 0 1.6-.7 1.6-1.6v-2.2"/></svg>
+                  </span>
+                  <span class="mt-3 text-sm font-medium text-ink">Tarik gambar ke sini atau <span class="text-plum underline decoration-plum/40 underline-offset-4">pilih file</span></span>
+                  <span class="mt-1 text-xs text-ink-muted">Dikirim sebagai <code class="rounded bg-ink/5 px-1 py-0.5 font-mono text-[11px]">FormData</code> bersama data konten.</span>
+                </label>
+
+                <div id="thumb-preview" class="mt-3" hidden></div>
+                <p class="field-error" data-error-for="thumbnail" hidden></p>
+                <p class="field-hint">File yang berhasil diunggah ditampilkan lewat URL publik dari API.</p>
+              </div>
+
+              <!-- ===== Aksi ===== -->
+              <div class="flex flex-col-reverse gap-2 border-t border-ink/10 pt-5 sm:flex-row sm:items-center sm:justify-end">
+                <button type="button" id="cancel-edit-btn" class="btn btn-ghost" hidden>Batal ubah</button>
+                <button type="submit" id="submit-btn" class="btn btn-primary sm:min-w-[175px]">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" class="size-4" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+                  <span>Simpan Konten</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================= RAK KONTEN ============================= -->
+      <section aria-labelledby="list-title" class="min-w-0">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-plum">Kurasi kamu</p>
+            <h2 id="list-title" class="mt-1.5 font-display text-2xl font-semibold tracking-[-0.015em] sm:text-3xl">Konten di FlipPlay</h2>
+            <p id="list-count" class="mt-1 text-sm text-ink-muted" role="status" aria-live="polite">Memuat konten…</p>
+          </div>
+          <button type="button" id="refresh-list-btn" class="btn btn-outline btn-sm self-start sm:self-auto" aria-label="Muat ulang daftar konten">
+            <span data-refresh-icon class="inline-flex" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d="M16.2 8.2A6.5 6.5 0 0 0 4.4 8.6M3.8 11.8a6.5 6.5 0 0 0 11.8-.4"/><path d="M16.6 4.6v3.8h-3.8M3.4 15.4v-3.8h3.8"/></svg>
+            </span>
+            <span>Muat ulang</span>
+          </button>
+        </div>
+
+        <div id="studio-loading" class="mt-6 space-y-4" aria-hidden="true"></div>
+        <div id="studio-error" class="mt-6" hidden></div>
+        <div id="studio-empty" class="mt-6" hidden></div>
+        <div id="studio-list" class="mt-6 space-y-4" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-ink/10 bg-lilac/40">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-center text-xs text-ink-muted sm:flex-row sm:px-8 sm:text-left">
+      <p>&copy; 2026 FlipPlay · Creator Studio</p>
+      <a href="/index.html#rak-cerita" class="font-medium text-ink transition hover:text-plum">Lihat rak cerita di beranda →</a>
+    </div>
+  </footer>
+</body>
+</html>
