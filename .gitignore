@@ -8,9 +8,6 @@ build/
 .env.*
 !.env.example
 
-# Backend punya repo GitHub sendiri (Nadikafiqri/flipplay-api)
-/flipplay-api/
-
 # Tooling, log & cache
 .playwright-mcp/
 *.log
